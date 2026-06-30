@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥫 覆膜铝：一项改变食品包装的绿色工艺</title>
+<style>
+  :root {
+    --bg: #fffdf7;
+    --card: #ffffff;
+    --text: #3d3226;
+    --old-color: #e07b5a;
+    --old-bg: #fef0ea;
+    --new-color: #3ca374;
+    --new-bg: #edf8f2;
+    --accent: #f0a030;
+    --blue: #4a90d9;
+    --pink: #e878a0;
+    --dark: #2c2416;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ========== Progress Bar ========== */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 5px;
+    background: linear-gradient(90deg, var(--old-color), var(--accent), var(--new-color));
+    z-index: 1000; transition: width 0.1s linear;
+  }
+
+  /* ========== Scene Container ========== */
+  .scene {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scene-inner {
+    max-width: 720px; width: 100%;
+    text-align: center;
+    position: relative; z-index: 2;
+  }
+
+  /* ========== Scene Backgrounds ========== */
+  .scene-cover {
+    background: linear-gradient(180deg, #fff8e7 0%, #fff3d0 40%, #ffe8b0 100%);
+  }
+  .scene-cover::before {
+    content: ''; position: absolute; top: -100px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,160,48,0.15) 0%, transparent 70%);
+  }
+  .scene-cover::after {
+    content: ''; position: absolute; bottom: -60px; left: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(60,163,116,0.12) 0%, transparent 70%);
+  }
+
+  .scene-old {
+    background: linear-gradient(180deg, #fef8f4 0%, #fef0ea 50%, #ffe8db 100%);
+  }
+
+  .scene-problem {
+    background: linear-gradient(180deg, #fff5f5 0%, #ffe8e8 50%, #ffdddd 100%);
+  }
+
+  .scene-new {
+    background: linear-gradient(180deg, #f5fdf8 0%, #e8f7ef 50%, #d8f2e4 100%);
+  }
+
+  .scene-compare {
+    background: linear-gradient(180deg, #fdfdff 0%, #f5f7fc 50%, #edf1f8 100%);
+  }
+
+  .scene-ending {
+    background: linear-gradient(180deg, #f0faf4 0%, #d8f2e4 30%, #c0e8d0 60%, #b8e8c8 100%);
+  }
+
+  /* ========== Typography ========== */
+  .title-main {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 900; line-height: 1.3;
+    background: linear-gradient(135deg, #c05020, #e08030, #3ca374);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .title-scene {
+    font-size: clamp(24px, 4.5vw, 38px);
+    font-weight: 800; margin-bottom: 16px; line-height: 1.4;
+  }
+
+  .subtitle {
+    font-size: 18px; color: #7a6e5e; margin-top: 12px;
+  }
+
+  .body-text {
+    font-size: 17px; line-height: 1.9; color: #5c5040;
+    margin: 12px 0;
+  }
+
+  .big-number {
+    font-size: clamp(48px, 10vw, 96px);
+    font-weight: 900; line-height: 1;
+    display: inline-block;
+  }
+
+  /* ========== Emoji Animations ========== */
+  .emoji-float {
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+  }
+  .emoji-float-delay { animation-delay: 0.5s; }
+  .emoji-float-delay2 { animation-delay: 1s; }
+  .emoji-float-delay3 { animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-30px); }
+    50% { transform: translateY(0); }
+    70% { transform: translateY(-15px); }
+    85% { transform: translateY(0); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.6); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes smokeRise {
+    0% { opacity: 0.7; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(2); }
+  }
+
+  @keyframes waterDrop {
+    0% { opacity: 0.9; transform: translateY(-20px); }
+    100% { opacity: 0; transform: translateY(40px); }
+  }
+
+  @keyframes barGrow {
+    from { width: 0%; }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes splash {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+
+  /* ========== Scroll-trigger Animation Classes ========== */
+  .anim-hidden {
+    opacity: 0;
+    transition: all 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .anim-hidden.slide-up { transform: translateY(50px); }
+  .anim-hidden.slide-left { transform: translateX(-40px); }
+  .anim-hidden.slide-right { transform: translateX(40px); }
+  .anim-hidden.scale-in { transform: scale(0.85); }
+
+  .anim-show {
+    opacity: 1 !important;
+    transform: translate(0) scale(1) !important;
+  }
+
+  /* ========== Factory Box ========== */
+  .factory-box {
+    display: flex; gap: 20px; align-items: center; justify-content: center;
+    flex-wrap: wrap; margin: 24px 0;
+  }
+
+  .process-step {
+    background: var(--card); border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    text-align: center; min-width: 100px;
+  }
+  .process-step .icon {
+    font-size: 42px; display: block; margin-bottom: 8px;
+  }
+  .process-step .label {
+    font-size: 14px; font-weight: 700; color: var(--text);
+  }
+  .process-step .detail {
+    font-size: 12px; color: #999; margin-top: 4px;
+  }
+
+  .process-arrow {
+    font-size: 28px; color: #c0b8a8; font-weight: 300;
+  }
+
+  /* Old factory specific */
+  .process-step.old-step {
+    border: 2px solid var(--old-color); background: var(--old-bg);
+  }
+  .process-step.old-step .label { color: var(--old-color); }
+
+  /* New factory specific */
+  .process-step.new-step {
+    border: 2px solid var(--new-color); background: var(--new-bg);
+  }
+  .process-step.new-step .label { color: var(--new-color); }
+
+  /* ========== Character Cards ========== */
+  .char-card {
+    display: inline-flex; flex-direction: column; align-items: center;
+    background: var(--card); border-radius: 20px; padding: 28px 32px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    margin: 12px;
+    transition: transform 0.3s;
+  }
+  .char-card:hover { transform: translateY(-6px); }
+  .char-card .avatar {
+    font-size: 64px; margin-bottom: 12px;
+  }
+  .char-card .name {
+    font-size: 20px; font-weight: 800;
+  }
+  .char-card .role {
+    font-size: 13px; color: #999; margin-top: 4px;
+  }
+
+  /* ========== Cost Comparison Bars ========== */
+  .cost-bars {
+    width: 100%; max-width: 560px; margin: 24px auto;
+  }
+  .cost-row {
+    display: flex; align-items: center; margin: 14px 0; gap: 12px;
+  }
+  .cost-label {
+    width: 120px; font-size: 13px; font-weight: 700; text-align: right; flex-shrink: 0;
+  }
+  .cost-bar-wrap {
+    flex: 1; height: 44px; background: #f0ede6; border-radius: 10px;
+    overflow: hidden; position: relative;
+  }
+  .cost-bar {
+    height: 100%; border-radius: 10px; display: flex; align-items: center;
+    justify-content: flex-end; padding-right: 14px;
+    font-size: 14px; font-weight: 800; color: #fff;
+    transition: width 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .cost-bar.bar-bpa      { background: #c0a890; }
+  .cost-bar.bar-bpafree  { background: #e07050; }
+  .cost-bar.bar-lami     { background: #3ca374; }
+
+  .cost-save-tag {
+    display: inline-block; background: #fff; color: #3ca374;
+    padding: 2px 10px; border-radius: 12px; font-size: 12px;
+    font-weight: 800; margin-left: 8px;
+  }
+
+  /* ========== BPA Police ========== */
+  .police-scene {
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap; margin: 24px 0;
+  }
+  .police-card {
+    text-align: center; padding: 24px; border-radius: 20px;
+    width: 200px;
+  }
+  .police-card.fail {
+    background: #fff0ed; border: 3px dashed #e07050;
+  }
+  .police-card.pass {
+    background: #edf8f2; border: 3px solid #3ca374;
+  }
+  .police-card .verdict {
+    font-size: 40px; display: block; margin: 8px 0;
+  }
+
+  /* ========== Ending Scene ========== */
+  .earth-group {
+    position: relative; display: inline-block; margin: 24px 0;
+  }
+  .earth-emoji {
+    font-size: 100px; animation: float 4s ease-in-out infinite;
+  }
+  .sparkle-ring {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 3px dashed var(--new-color);
+    animation: spin 12s linear infinite;
+  }
+
+  /* ========== Scroll Down Hint ========== */
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    text-align: center; color: #b8a898; font-size: 13px;
+    animation: float 2s ease-in-out infinite;
+  }
+  .scroll-hint .arrow {
+    display: block; font-size: 24px; margin-top: 4px;
+  }
+
+  /* ========== Smoke Particles ========== */
+  .smoke-particle {
+    position: absolute; width: 18px; height: 18px;
+    background: radial-gradient(circle, rgba(150,120,100,0.6), transparent);
+    border-radius: 50%; pointer-events: none;
+  }
+
+  /* ========== Water Splash ========== */
+  .water-particle {
+    position: absolute; width: 6px; height: 6px;
+    background: #6dc8e8; border-radius: 50%; pointer-events: none;
+  }
+
+  /* ========== Stamp/Badge ========== */
+  .stamp {
+    display: inline-block; padding: 8px 20px; border-radius: 6px;
+    font-size: 20px; font-weight: 900; letter-spacing: 3px;
+    transform: rotate(-12deg);
+  }
+  .stamp-pass {
+    border: 3px solid #3ca374; color: #3ca374;
+  }
+  .stamp-fail {
+    border: 3px solid #e07050; color: #e07050;
+  }
+
+  /* ========== Highlight Box ========== */
+  .highlight-box {
+    display: inline-block; background: #fff; border-radius: 16px;
+    padding: 16px 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin: 12px 0;
+  }
+  .highlight-box .big {
+    font-size: 36px; font-weight: 900;
+  }
+  .highlight-box .desc {
+    font-size: 14px; color: #888; margin-top: 4px;
+  }
+
+  /* ========== Responsive ========== */
+  @media (max-width: 640px) {
+    .scene { padding: 40px 16px; }
+    .factory-box { gap: 8px; }
+    .process-step { padding: 12px 14px; min-width: 70px; }
+    .process-step .icon { font-size: 28px; }
+    .process-arrow { font-size: 18px; }
+    .char-card { padding: 18px 20px; }
+    .char-card .avatar { font-size: 42px; }
+    .police-scene { gap: 16px; }
+    .police-card { width: 140px; padding: 14px; }
+    .cost-label { width: 80px; font-size: 11px; }
+  }
+
+  /* ========== VS Badge ========== */
+  .vs-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--dark); color: #fff; font-weight: 900; font-size: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 3; flex-shrink: 0;
+  }
+
+  /* ========== Balloon/Tooltip ========== */
+  .balloon {
+    position: relative; background: #fff; border-radius: 14px;
+    padding: 14px 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    font-size: 15px; font-weight: 600;
+    display: inline-block; margin: 8px 0;
+  }
+  .balloon::after {
+    content: ''; position: absolute; bottom: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid #fff;
+  }
+
+  /* ========== Canvas for particles ========== */
+  #particle-canvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ====== SCENE 0: COVER ====== -->
+<section class="scene scene-cover">
+  <div class="scene-inner">
+    <div style="font-size:64px;" class="emoji-float">🥫</div>
+    <h1 class="title-main" style="margin:16px 0;">
+      覆膜铝<br>一项改变行业的绿色工艺
+    </h1>
+    <p class="subtitle anim-hidden slide-up">
+      传统「涂布」vs 新型「覆膜」，看懂食品包装材料的变革<br>
+      <span style="font-size:13px;color:#b0a090;">—— 普通人也能看懂的工艺科普 ✨</span>
+    </p>
+    <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+      <span class="emoji-float" style="font-size:32px;">🪄</span>
+      <span class="emoji-float emoji-float-delay" style="font-size:36px;">🧃</span>
+      <span class="emoji-float emoji-float-delay2" style="font-size:32px;">🌍</span>
+      <span class="emoji-float emoji-float-delay3" style="font-size:36px;">💡</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    往下滑，看故事 👇<span class="arrow">⬇</span>
+  </div>
+</section>
+
+<!-- ====== SCENE 1: BACKGROUND ====== -->
+<section class="scene" style="background:#fffef9;">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up">📦 先了解一下背景</h2>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:24px 0;">
+      <div class="char-card anim-hidden slide-left">
+        <div class="avatar">🪩</div>
+        <div class="name">铝合金带</div>
+        <div class="role">用于冲压制造<br>易拉罐盖的原材料</div>
+      </div>
+
+      <div class="char-card anim-hidden slide-up" style="animation-delay:0.1s;">
+        <div class="avatar">🛡️</div>
+        <div class="name">防护涂层</div>
+        <div class="role">覆盖在铝表面的<br>食品接触安全层</div>
+      </div>
+
+      <div class="char-card anim-hidden slide-right" style="animation-delay:0.2s;">
+        <div class="avatar">🥫</div>
+        <div class="name">易拉罐盖</div>
+        <div class="role">最终产品<br>铝制易开盖（EOE）</div>
+      </div>
+    </div>
+
+    <div class="balloon anim-hidden scale-in" style="margin-top:20px;">
+      💬 铝合金带在接触食品前，必须覆盖一层安全防护层
+    </div>
+  </div>
+</section>
+
+<!-- ====== SCENE 2: THE OLD WAY ====== -->
+<section class="scene scene-old">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up" style="color:var(--old-color);">
+      🎨 传统工艺：铝带涂布
+    </h2>
+    <p class="body-text anim-hidden slide-up">
+      传统工艺称为<strong>「涂布」</strong>——将液体涂料<br>
+      均匀涂覆在铝带表面，然后送入烘箱高温固化。
+    </p>
+
+    <!-- Old process diagram -->
+    <div class="factory-box anim-hidden scale-in">
+      <div class="process-step old-step">
+        <span class="icon">🪩</span>
+        <span class="label">铝带放卷</span>
+        <span class="detail">基材准备</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step old-step">
+        <span class="icon">🖌️</span>
+        <span class="label">涂布涂料</span>
+        <span class="detail">含BPA环氧树脂</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step old-step">
+        <span class="icon">🔥</span>
+        <span class="label">高温烘干</span>
+        <span class="detail">热风烘箱</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step old-step">
+        <span class="icon">🖌️</span>
+        <span class="label">二次涂布</span>
+        <span class="detail">背面涂覆</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step old-step">
+        <span class="icon">🔥🔥</span>
+        <span class="label">二次烘干</span>
+        <span class="detail">耗时耗能</span>
+      </div>
+    </div>
+
+    <!-- Problems -->
+    <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:24px;">
+      <div class="highlight-box anim-hidden slide-left">
+        <span style="font-size:28px;">💨</span>
+        <div class="big" style="color:var(--old-color);">大量VOC排放</div>
+        <div class="desc">有机溶剂挥发</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-up">
+        <span style="font-size:28px;">⚡</span>
+        <div class="big" style="color:var(--old-color);">能源消耗高</div>
+        <div class="desc">多次高温烘烤</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-right">
+        <span style="font-size:28px;">☣️</span>
+        <div class="big" style="color:var(--old-color);">含双酚A</div>
+        <div class="desc">食品安全隐患</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SCENE 3: BPA PROBLEM ====== -->
+<section class="scene scene-problem">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up" style="color:#c0392b;">
+      🚨 核心痛点：双酚A（BPA）的安全隐患
+    </h2>
+    <p class="body-text anim-hidden slide-up">
+      传统涂料中含有<strong>「双酚A（BPA）」</strong>，<br>
+      它会从涂层迁移到食品中，对人体健康构成潜在风险。
+    </p>
+
+    <!-- BPA escaping animation -->
+    <div style="font-size:48px;margin:20px 0;position:relative;display:inline-block;" class="anim-hidden scale-in">
+      <span style="position:relative;z-index:2;">🥫</span>
+      <span style="position:absolute;top:-15px;right:-25px;font-size:16px;color:#e07050;font-weight:800;animation:float 1.5s ease-in-out infinite;">
+        BPA
+      </span>
+      <span style="position:absolute;top:5px;right:-35px;font-size:13px;color:#e07050;font-weight:700;animation:float 1.8s ease-in-out 0.3s infinite;">
+        BPA
+      </span>
+      <span style="position:absolute;bottom:-5px;right:-20px;font-size:14px;color:#e07050;font-weight:700;animation:float 2s ease-in-out 0.6s infinite;">
+        BPA
+      </span>
+    </div>
+
+    <div style="margin:16px 0;" class="anim-hidden slide-up">
+      <div class="balloon" style="border:2px solid #e07050;">
+        ⚠️ 2026年9月起，新国标 GB 4806.10-2025 强制实施<br>
+        BPA 迁移限量从 0.6mg/kg 骤降至 <strong style="color:#c0392b;font-size:20px;">0.05mg/kg</strong>（降幅92%）
+      </div>
+    </div>
+
+    <!-- The dilemma -->
+    <div class="police-scene anim-hidden scale-in" style="margin-top:20px;">
+      <div class="police-card fail">
+        <div style="font-size:28px;">🪩</div>
+        <strong>含BPA涂料方案</strong>
+        <div class="verdict">🚫</div>
+        <span class="stamp stamp-fail">不合规</span>
+        <p style="font-size:12px;color:#999;margin-top:8px;">新国标下无法使用</p>
+      </div>
+
+      <div style="font-size:32px;font-weight:900;color:#666;">VS</div>
+
+      <div class="police-card" style="background:#fff8f0;border:3px dashed #f0a030;">
+        <div style="font-size:28px;">🪩</div>
+        <strong>BPA-Free涂料方案</strong>
+        <div class="verdict">😰</div>
+        <span class="stamp" style="border:3px solid #f0a030;color:#f0a030;">合规但贵</span>
+        <p style="font-size:12px;color:#999;margin-top:8px;">成本飙升62%</p>
+      </div>
+    </div>
+
+    <p class="body-text anim-hidden slide-up" style="margin-top:16px;">
+      😟 市场急需一种既合规、又经济的解决方案
+    </p>
+  </div>
+</section>
+
+<!-- ====== SCENE 4: THE NEW WAY ====== -->
+<section class="scene scene-new">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up" style="color:var(--new-color);">
+      ✨ 全新方案：覆膜铝技术
+    </h2>
+    <p class="body-text anim-hidden slide-up">
+      上海联净开发了一种截然不同的工艺路线：<br>
+      <strong style="font-size:20px;color:var(--new-color);">用固体高分子薄膜替代液体涂料，热压复合</strong><br>
+      类比：就像手机贴膜一样，用一张安全薄膜"贴"上去
+    </p>
+
+    <!-- New process diagram -->
+    <div class="factory-box anim-hidden scale-in">
+      <div class="process-step new-step">
+        <span class="icon">🪩</span>
+        <span class="label">铝带放卷</span>
+        <span class="detail">基材准备</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step new-step">
+        <span class="icon">🪄</span>
+        <span class="label">电磁加热</span>
+        <span class="detail">220-240°C</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step new-step">
+        <span class="icon">🤝</span>
+        <span class="label">双面热压复合</span>
+        <span class="detail">一次成型!</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step new-step">
+        <span class="icon">💦</span>
+        <span class="label">急速冷却</span>
+        <span class="detail">锁定界面</span>
+      </div>
+      <span class="process-arrow">→</span>
+      <div class="process-step new-step">
+        <span class="icon">✅</span>
+        <span class="label">收卷完成</span>
+        <span class="detail">成品覆膜铝</span>
+      </div>
+    </div>
+
+    <!-- Three advantages -->
+    <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:24px;">
+      <div class="highlight-box anim-hidden slide-left" style="border-left:4px solid var(--new-color);">
+        <span style="font-size:30px;">🌿</span>
+        <div class="big" style="color:var(--new-color);font-size:22px;">零VOC排放</div>
+        <div class="desc">无溶剂<br>绿色生产</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-up" style="border-left:4px solid var(--new-color);">
+        <span style="font-size:30px;">⚡</span>
+        <div class="big" style="color:var(--new-color);font-size:22px;">低能耗</div>
+        <div class="desc">电磁感应加热<br>能源利用率高</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-right" style="border-left:4px solid var(--new-color);">
+        <span style="font-size:30px;">🛡️</span>
+        <div class="big" style="color:var(--new-color);font-size:22px;">根本不含BPA</div>
+        <div class="desc">薄膜材质本身安全<br>从源头杜绝风险</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SCENE 5: HOW IT WORKS CLOSE-UP ====== -->
+<section class="scene" style="background:#fffef9;">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up">
+      🔬 深入理解：覆膜铝的材料与工艺
+    </h2>
+
+    <!-- Layer structure -->
+    <div class="anim-hidden scale-in" style="margin:20px 0;">
+      <div style="display:inline-block;text-align:center;position:relative;">
+        <!-- Top film -->
+        <div style="background:linear-gradient(135deg,#b8e6d0,#8dd4a8);border-radius:12px 12px 0 0;padding:16px 40px;font-weight:700;color:#2d6a4f;">
+          🎬 内层功能薄膜（10-12μm）<br><span style="font-size:11px;">BOPET/BOPP 多层共挤改性膜</span>
+        </div>
+        <!-- Aluminum core -->
+        <div style="background:linear-gradient(135deg,#d0d8e0,#b0b8c4);padding:20px 40px;font-weight:800;color:#3d3d3d;position:relative;">
+          🪩 铝带基材（0.20-0.30mm）<br><span style="font-size:11px;">5系铝合金（5042/5052/5182 H48）</span>
+          <span style="position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:18px;">🔥</span>
+          <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:18px;">🔥</span>
+        </div>
+        <!-- Bottom film -->
+        <div style="background:linear-gradient(135deg,#b8e6d0,#8dd4a8);border-radius:0 0 12px 12px;padding:16px 40px;font-weight:700;color:#2d6a4f;">
+          🎬 外层功能薄膜（4-6μm）<br><span style="font-size:11px;">BOPET/BOPP 多层共挤改性膜</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="body-text anim-hidden slide-up">
+      🔥 铝带通过10支电磁感应加热辊<strong>阶梯式升温至 220~240°C</strong><br>
+      🤝 高温状态下双面同时热压复合薄膜<br>
+      💦 复合后立即喷水急冷，防止薄膜重结晶，确保<strong>界面强结合</strong><br>
+      <span style="font-size:14px;color:#888;">结合机理：机械咬合 + 化学键合，双重作用</span>
+    </p>
+
+    <!-- Key equipment highlights -->
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:20px 0;">
+      <div class="highlight-box anim-hidden slide-left">
+        <span style="font-size:32px;">🧲</span>
+        <div style="font-weight:800;font-size:16px;">电磁感应加热辊</div>
+        <div class="desc">10支×45kW<br>阶梯式精密控温 ±1.5°C</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-up">
+        <span style="font-size:32px;">🤗</span>
+        <div style="font-weight:800;font-size:16px;">伺服液压复合辊</div>
+        <div class="desc">耐高温硅胶辊<br>压力精密可调</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-right">
+        <span style="font-size:32px;">💦</span>
+        <div style="font-weight:800;font-size:16px;">喷淋急冷装置</div>
+        <div class="desc">复合后立即冷却<br>锁定界面结合强度</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SCENE 6: COST COMPARISON ====== -->
+<section class="scene scene-compare">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up">
+      💰 成本对比：三种方案的经济账
+    </h2>
+    <p class="body-text anim-hidden slide-up">
+      按每吨铝带计算，三种方案的加工总成本对比：
+    </p>
+
+    <div class="cost-bars anim-hidden scale-in">
+      <div class="cost-row">
+        <span class="cost-label">传统方案<br><span style="font-size:10px;color:#999;">含BPA涂料</span></span>
+        <div class="cost-bar-wrap">
+          <div class="cost-bar bar-bpa" style="width:62%;">¥3,900</div>
+        </div>
+        <span style="font-size:12px;color:#c0a890;font-weight:700;">🚫 违法</span>
+      </div>
+
+      <div class="cost-row">
+        <span class="cost-label">BPA-Free<br><span style="font-size:10px;color:#999;">无BPA涂料</span></span>
+        <div class="cost-bar-wrap">
+          <div class="cost-bar bar-bpafree" style="width:100%;">¥6,300</div>
+        </div>
+        <span style="font-size:12px;color:#e07050;font-weight:700;">😰 太贵</span>
+      </div>
+
+      <div class="cost-row">
+        <span class="cost-label" style="color:var(--new-color);">覆膜铝 ✨<br><span style="font-size:10px;color:#999;">贴膜方案</span></span>
+        <div class="cost-bar-wrap">
+          <div class="cost-bar bar-lami" style="width:68%;">
+            ¥4,300
+            <span class="cost-save-tag">省 ¥2,000!</span>
+          </div>
+        </div>
+        <span style="font-size:12px;color:var(--new-color);font-weight:700;">✅ 最优!</span>
+      </div>
+    </div>
+
+    <div class="balloon anim-hidden scale-in" style="border:2px solid var(--new-color);margin-top:16px;">
+      🎉 覆膜铝每吨比 BPA-Free 涂料 <strong style="color:var(--new-color);font-size:18px;">节省 2,000 元</strong>！<br>
+      全国都用的话，一年能省 <strong style="color:var(--new-color);font-size:20px;">10 亿元以上</strong> 💰
+    </div>
+  </div>
+</section>
+
+<!-- ====== SCENE 7: SUMMARY BATTLE ====== -->
+<section class="scene" style="background:#fffef9;">
+  <div class="scene-inner">
+    <h2 class="title-scene anim-hidden slide-up">
+      ⚔️ 全面对比：传统涂布 🆚 覆膜铝
+    </h2>
+
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0;">
+      <!-- Old side -->
+      <div class="char-card anim-hidden slide-left" style="border:2px solid #e0d0c0;min-width:180px;">
+        <div style="font-size:48px;">🖌️🔥</div>
+        <div class="name" style="color:var(--old-color);">传统涂布</div>
+        <div style="font-size:12px;color:#999;line-height:1.6;margin-top:8px;text-align:left;">
+          ❌ 大量VOC排放<br>
+          ❌ 多次烘干，高能耗<br>
+          ❌ 含BPA，存在迁移风险<br>
+          ❌ 反复涂布+反复烘干<br>
+          ❌ BPA-Free版本成本飙升62%
+        </div>
+      </div>
+
+      <div class="vs-badge anim-hidden scale-in">VS</div>
+
+      <!-- New side -->
+      <div class="char-card anim-hidden slide-right" style="border:3px solid var(--new-color);min-width:180px;box-shadow:0 6px 28px rgba(60,163,116,0.15);">
+        <div style="font-size:48px;">🎬🤝</div>
+        <div class="name" style="color:var(--new-color);">覆膜铝 ✨</div>
+        <div style="font-size:12px;color:#999;line-height:1.6;margin-top:8px;text-align:left;">
+          ✅ 零VOC，绿色生产<br>
+          ✅ 电磁加热，能效高<br>
+          ✅ 根本不含BPA<br>
+          ✅ 一次双面，流程短<br>
+          ✅ 成本仅比含BPA方案高10%
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SCENE 8: ENDING ====== -->
+<section class="scene scene-ending">
+  <div class="scene-inner">
+    <div class="earth-group anim-hidden scale-in">
+      <div class="sparkle-ring"></div>
+      <span class="earth-emoji">🌍</span>
+    </div>
+
+    <h2 class="title-scene anim-hidden slide-up" style="color:#2d6a4f;margin-top:8px;">
+      🌱 结论：更安全、更经济、更可持续
+    </h2>
+
+    <p class="body-text anim-hidden slide-up" style="color:#3d6d50;">
+      覆膜铝技术的核心价值在于：<br>
+      <strong>在新国标强制淘汰含BPA涂料的背景下，<br>它是唯一能做到"合规且不贵"的工艺方案，<br>同时实现零VOC排放和更低的能源消耗。</strong>
+    </p>
+
+    <!-- Three takeaway numbers -->
+    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:24px 0;">
+      <div class="highlight-box anim-hidden slide-left" style="background:#f0faf4;">
+        <div class="big" style="color:var(--new-color);">0</div>
+        <div class="desc">VOC排放<br>零污染</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-up" style="background:#f0faf4;">
+        <div class="big" style="color:var(--new-color);">¥10亿+</div>
+        <div class="desc">全国每年<br>能省下的钱</div>
+      </div>
+      <div class="highlight-box anim-hidden slide-right" style="background:#f0faf4;">
+        <div class="big" style="color:var(--new-color);">6个月</div>
+        <div class="desc">工厂改造<br>就能回本</div>
+      </div>
+    </div>
+
+    <p class="anim-hidden slide-up" style="font-size:14px;color:#6a9a7e;margin-top:20px;">
+      🏭 技术来源：上海联净复合材料技术有限公司<br>
+      📖 数据基于《覆膜铝生产线技术方案》《项目产业化推广 V4.0》<br>
+      <span style="font-size:11px;">动画制作于 2026年6月 · 仅供科普使用</span>
+    </p>
+
+    <div style="margin-top:32px;font-size:36px;" class="anim-hidden scale-in">
+      <span class="emoji-float">🥫</span>
+      <span class="emoji-float emoji-float-delay">✨</span>
+      <span class="emoji-float emoji-float-delay2">🌍</span>
+      <span class="emoji-float emoji-float-delay3">💚</span>
+    </div>
+
+    <p style="margin-top:24px;font-size:15px;font-weight:700;color:var(--new-color);" class="anim-hidden slide-up">
+      —— 感谢阅读！🎉
+    </p>
+  </div>
+</section>
+
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+(function() {
+
+  // ===== Progress Bar =====
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+  });
+
+  // ===== Intersection Observer: Reveal on scroll =====
+  const revealElements = document.querySelectorAll('.anim-hidden');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Add staggered delay for elements within same scene
+        const el = entry.target;
+        const siblings = Array.from(el.parentElement?.querySelectorAll('.anim-hidden') || []);
+        const idx = siblings.indexOf(el);
+        const delay = Math.min(idx * 80, 400); // stagger up to 400ms
+
+        setTimeout(() => {
+          el.classList.add('anim-show');
+        }, delay);
+
+        observer.unobserve(el);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  revealElements.forEach(el => observer.observe(el));
+
+  // ===== Animated count-up for cost bars =====
+  const costBars = document.querySelectorAll('.cost-bar');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const targetWidth = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+          bar.style.width = targetWidth;
+        }, 200);
+        barObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  costBars.forEach(bar => barObserver.observe(bar));
+
+  // ===== Floating particles on some scenes =====
+  function createFloatingParticles(selector, emoji, count) {
+    const scene = document.querySelector(selector);
+    if (!scene) return;
+    for (let i = 0; i < count; i++) {
+      const particle = document.createElement('span');
+      particle.textContent = emoji;
+      particle.style.cssText = `
+        position: absolute;
+        font-size: ${14 + Math.random() * 22}px;
+        left: ${Math.random() * 90}%;
+        top: ${Math.random() * 90}%;
+        opacity: ${0.2 + Math.random() * 0.35};
+        pointer-events: none;
+        animation: float ${3 + Math.random() * 4}s ease-in-out ${Math.random() * 3}s infinite;
+        z-index: 1;
+      `;
+      scene.appendChild(particle);
+    }
+  }
+
+  createFloatingParticles('.scene-cover', '✨', 15);
+  createFloatingParticles('.scene-end', '🍃', 10);
+
+  // ===== Smoke particles on old-way scene =====
+  function spawnSmoke(sceneSelector) {
+    const scene = document.querySelector(sceneSelector);
+    if (!scene) return;
+
+    setInterval(() => {
+      const smoke = document.createElement('div');
+      smoke.className = 'smoke-particle';
+      smoke.style.cssText = `
+        position: absolute;
+        left: ${40 + Math.random() * 20}%;
+        top: ${50 + Math.random() * 10}%;
+        animation: smokeRise ${2 + Math.random() * 3}s ease-out forwards;
+        z-index: 1;
+      `;
+      scene.appendChild(smoke);
+      setTimeout(() => smoke.remove(), 4000);
+    }, 600);
+  }
+
+  spawnSmoke('.scene-old');
+
+  // ===== Water splash on new-way scene =====
+  function spawnWater(sceneSelector) {
+    const scene = document.querySelector(sceneSelector);
+    if (!scene) return;
+
+    setInterval(() => {
+      const drop = document.createElement('div');
+      drop.className = 'water-particle';
+      drop.style.cssText = `
+        position: absolute;
+        left: ${55 + Math.random() * 15}%;
+        top: 55%;
+        animation: waterDrop ${1 + Math.random() * 1.5}s ease-out forwards;
+        z-index: 1;
+      `;
+      scene.appendChild(drop);
+      setTimeout(() => drop.remove(), 2000);
+    }, 400);
+  }
+
+  spawnWater('.scene-new');
+
+  // ===== Sparkle ring on ending scene =====
+  function spawnSparkles(sceneSelector) {
+    const scene = document.querySelector(sceneSelector);
+    if (!scene) return;
+    const emojis = ['✨','⭐','💫','🌟','💚'];
+
+    setInterval(() => {
+      const spark = document.createElement('span');
+      spark.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      spark.style.cssText = `
+        position: absolute;
+        font-size: ${14 + Math.random() * 20}px;
+        left: ${30 + Math.random() * 40}%;
+        top: ${20 + Math.random() * 40}%;
+        pointer-events: none; z-index: 2;
+        animation: float ${2 + Math.random() * 3}s ease-out forwards;
+      `;
+      scene.appendChild(spark);
+      setTimeout(() => spark.remove(), 3500);
+    }, 800);
+  }
+
+  spawnSparkles('.scene-ending');
+
+  console.log('🥫 覆膜铝工艺科普动画已就绪，向下滚动浏览');
+  console.log('💡 技术来源：上海联净 · 覆膜铝热压复合技术');
+  console.log('📖 数据基于《覆膜铝生产线技术方案》《项目产业化推广 V4.0》');
+
+})();
+</script>
+</body>
+</html>
